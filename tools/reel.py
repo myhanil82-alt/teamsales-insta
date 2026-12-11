@@ -5,6 +5,7 @@ import sys, subprocess, os, tempfile
 from PIL import Image, ImageDraw, ImageFont
 
 out, music, cards = sys.argv[1], sys.argv[2], sys.argv[3:]
+START = float(os.environ.get("MUSIC_START", "0"))  # 음악 시작 지점(초)
 W, H = 1080, 1920
 CW, CH = 960, 1200
 FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
@@ -26,12 +27,18 @@ for i, c in enumerate(cards):
     f = os.path.join(tmp, f"f{i}.png"); bg.save(f); frames.append(f)
 
 hold, fade, last = 3.5, 0.5, 4.5
+MAXLEN = float(os.environ.get("MAX_LEN", "0"))  # 음악 길이에 맞출 최대 영상 길이
+n = len(cards)
+if MAXLEN and hold * (n - 1) + last - fade * (n - 1) > MAXLEN:
+    # 마지막 장을 1초 더 길게 두고 나머지를 같은 길이로 줄임
+    hold = (MAXLEN + fade * (n - 1) - 1.0) / n
+    last = hold + 1.0
 durs = [hold] * (len(frames) - 1) + [last]
 total = sum(durs) - fade * (len(frames) - 1)
 args = ["ffmpeg", "-y", "-v", "error"]
 for f, dur in zip(frames, durs):
     args += ["-loop", "1", "-t", str(dur), "-framerate", "30", "-i", f]
-args += ["-i", music]
+args += ["-ss", str(START), "-i", music]
 fc, prev, off = [], "0:v", 0.0
 for k in range(1, len(frames)):
     off += durs[k - 1] - fade
