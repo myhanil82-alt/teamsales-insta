@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>팀 세일즈파트너 인스타 첫 주 검수</title>
+<meta name="claude:search" content="인스타그램 카드뉴스 일주일 치 게시물을 날짜와 시간별로 모아 보고 확인하는 검수 페이지. 노랑과 검정 카드 이미지를 옆으로 넘겨 보고 캡션을 읽거나 복사할 수 있다. 콘텐츠 캘린더, 게시 예약표와 비슷하다.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#666,#9a9a9a);--line:light-dark(#e5e5e5,#2a2a2a);--y:#ffd400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap"></head><body>
+<style>
+header{background:var(--y);color:#111;padding:40px 20px 32px}
+header div{max-width:1100px;margin:auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 12px;font-weight:900;letter-spacing:-1px}
+header p{margin:0;max-width:640px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-weight:700;font-size:15px}
+.legend span{background:#111;color:var(--y);padding:4px 12px}
+main{max-width:1100px;margin:auto;padding:8px 16px 60px}
+.day{border-top:2px solid var(--ink);margin-top:40px;padding-top:12px}
+.day h2{font-size:26px;margin:0 0 8px;font-weight:900}
+.post{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.post{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:2px 10px;margin-bottom:6px}
+.dealer .tag{background:#111;color:var(--y);outline:1px solid var(--y)}
+.customer .tag{background:var(--y);color:#111}
+.post h3{margin:0 0 10px;font-size:20px}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.strip img{width:min(320px,78vw);flex:none;scroll-snap-align:start;display:block;border:1px solid var(--line)}
+pre{white-space:pre-wrap;font:15px/1.65 inherit;font-family:inherit;margin:0;background:light-dark(#f6f6f6,#1b1b1b);padding:14px;max-height:340px;overflow:auto}
+button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 16px;margin-top:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--y)}
+.check{background:light-dark(#fff8cc,#2a2600);border-left:6px solid var(--y);padding:16px 18px;margin-top:28px}
+.check h2{margin:0 0 6px;font-size:20px}.check ul{margin:0;padding-left:20px}
+</style>
+<header><div><h1>인스타 첫 주 게시물 14건</h1>
+<p>12월 14일 월요일부터 매일 오전 8시에는 딜러용, 저녁 8시에는 손님용이 올라갑니다. 숫자와 내용을 확인해 주시면 확인된 것만 예약 게시합니다.</p>
+<div class="legend"><span>오전 8시 · 딜러용</span><span style="background:#fff;color:#111">저녁 8시 · 손님용</span></div></div></header>
+<main>
+<section class="check"><h2>남편분께 꼭 확인받을 부분</h2>
+<ul>
+<li><b>12/15 진행 순서</b>와 <b>12/20 파트너 조건</b>: "진행 상황을 딜러님과 공유", "정산 기준 미리 안내", "빠르게 회신"은 실제로 지킬 수 있는 약속인지</li>
+<li><b>12/19 첫 차 편</b>: 취등록세 같은 초기 비용이 렌트료에 포함되는 구조가 맞는지</li>
+<li><b>12/20 개인사업자 편</b>: 비용 처리 설명은 "세무사와 확인하세요"로 열어 두었습니다</li>
+<li>모든 마지막 장 연락처: DM, 010-5693-9658</li>
+</ul></section>
+<div id="list"></div>
+</main>
+<script>
+{
+const P=[{"id": "d1", "day": "12/14 (월)", "time": "오전 8시", "type": "dealer", "title": "할부 거절? 계약 끝난 거 아닙니다", "caption": "할부 심사에서 막혔다고 그 손님이 차를 안 사는 건 아니더라고요.\n대부분 다른 데서 다른 방법으로 삽니다.\n\n거절 소식 전하실 때 \"다른 방법도 있는데 알아봐 드릴까요?\" 한마디만 붙여 보세요.\n가능한지는 저희가 빠르게 확인해 드립니다.\n\n📩 DM 또는 010-5693-9658\n\n#자동차딜러 #카마스터 #신차영업 #장기렌트 #할부거절 #자동차영업", "files": ["d1_1.png", "d1_2.png", "d1_3.png", "d1_4.png"]}, {"id": "c1", "day": "12/14 (월)", "time": "저녁 8시", "type": "customer", "title": "같은 1등급인데 렌트료가 왜 다르죠?", "caption": "\"나 1등급인데 왜 이 금액이에요?\" 상담하면서 정말 많이 듣는 질문이에요.\n\n렌트료는 등급만으로 정해지지 않고, 지금 갖고 계신 대출 상황까지 함께 봅니다.\n그래서 같은 등급이어도 사람마다 금액이 달라요.\n\n정확한 금액은 내 조건으로 받아 보시는 게 제일 빠릅니다.\n📩 DM 또는 010-5693-9658\n\n#장기렌트 #신차장기렌트 #렌트견적 #신용등급 #자동차렌트 #신차구매", "files": ["c1_1.png", "c1_2.png", "c1_3.png", "c1_4.png"]}, {"id": "d2", "day": "12/15 (화)", "time": "오전 8시", "type": "dealer", "title": "손님 소개하면 그다음은 어떻게 되나요?", "caption": "처음 협업 문의 주시는 딜러님들이 제일 많이 물어보시는 게 \"그래서 어떻게 진행돼요?\"예요.\n\n손님 상황만 공유해 주시면 가능 여부부터 확인해서 알려 드리고, 진행 상황도 중간중간 공유드립니다.\n정산 기준은 시작 전에 미리 안내해 드려요.\n\n📩 DM 또는 010-5693-9658\n\n#자동차딜러 #딜러협업 #신차영업 #장기렌트 #렌트소개 #자동차영업", "files": ["d2_1.png", "d2_2.png", "d2_3.png", "d2_4.png", "d2_5.png"]}, {"id": "c2", "day": "12/15 (화)", "time": "저녁 8시", "type": "customer", "title": "렌트료를 정하는 5가지", "caption": "견적서 받아 보시면 숫자가 너무 많아서 어디부터 봐야 할지 막막하시죠.\n\n렌트료는 결국 이 다섯 가지로 정해져요.\n신용 상태, 지금 있는 대출, 보증금·선납금, 계약 기간, 1년 주행거리.\n\n내 상황을 알려 주시면 어떤 조합이 유리한지 같이 봐 드릴게요.\n📩 DM 또는 010-5693-9658\n\n#장기렌트 #렌트견적 #장기렌트비교 #신차장기렌트 #자동차렌트", "files": ["c2_1.png", "c2_2.png", "c2_3.png", "c2_4.png", "c2_5.png"]}, {"id": "d3", "day": "12/16 (수)", "time": "오전 8시", "type": "dealer", "title": "렌트를 권하면 좋은 손님 4가지 유형", "caption": "모든 손님에게 렌트가 맞는 건 아니에요.\n그런데 이 네 가지 유형이라면 렌트 이야기를 한 번은 꺼내 볼 만합니다.\n\n보험료 부담, 목돈 부담, 사업자, 자주 바꾸고 싶은 손님.\n애매한 손님이 있으면 편하게 물어보세요. 같이 봐 드립니다.\n\n📩 DM 또는 010-5693-9658\n\n#자동차딜러 #신차영업 #장기렌트 #영업노하우 #카마스터 #딜러협업", "files": ["d3_1.png", "d3_2.png", "d3_3.png", "d3_4.png", "d3_5.png"]}, {"id": "c3", "day": "12/16 (수)", "time": "저녁 8시", "type": "customer", "title": "보증금 vs 선납금, 뭐가 달라요?", "caption": "상담하다 보면 보증금이랑 선납금을 같은 걸로 알고 계신 분이 정말 많아요.\n\n보증금은 끝나면 돌려받는 돈, 선납금은 렌트료를 미리 낸 돈이에요.\n같은 금액을 넣어도 어떤 방식이냐에 따라 월 금액과 나중에 돌려받는 돈이 달라집니다.\n\n내 상황엔 뭐가 나은지 궁금하시면 물어보세요.\n📩 DM 또는 010-5693-9658\n\n#장기렌트 #보증금 #선납금 #렌트견적 #신차장기렌트", "files": ["c3_1.png", "c3_2.png", "c3_3.png", "c3_4.png"]}, {"id": "d4", "day": "12/17 (목)", "time": "오전 8시", "type": "dealer", "title": "할부냐 렌트냐, 고민하는 손님에게 던질 질문 3개", "caption": "\"할부가 나아요, 렌트가 나아요?\" 손님이 물으면 바로 답하기보다 질문을 먼저 던져 보세요.\n\n몇 년 탈지, 처음에 얼마 넣을 수 있는지, 보험료는 얼마인지.\n이 세 가지만 들어도 방향이 잡힙니다.\n\n렌트 쪽이 맞겠다 싶은 손님이면 연락 주세요.\n📩 DM 또는 010-5693-9658\n\n#자동차딜러 #신차영업 #영업노하우 #장기렌트 #할부 #카마스터", "files": ["d4_1.png", "d4_2.png", "d4_3.png", "d4_4.png", "d4_5.png"]}, {"id": "c4", "day": "12/17 (목)", "time": "저녁 8시", "type": "customer", "title": "장기렌트 vs 할부 나한테 맞는 건?", "caption": "할부가 무조건 이득이다, 렌트가 무조건 편하다, 둘 다 반만 맞는 말이에요.\n\n오래 탈 거면 할부, 자주 바꾸거나 보험료가 부담이면 렌트가 맞는 경우가 많아요.\n내 경우엔 뭐가 나은지 헷갈리시면 상황 알려 주세요. 둘 다 놓고 비교해 드립니다.\n\n📩 DM 또는 010-5693-9658\n\n#장기렌트 #할부 #신차구매 #장기렌트할부비교 #신차장기렌트 #첫차", "files": ["c4_1.png", "c4_2.png", "c4_3.png", "c4_4.png"]}, {"id": "d5", "day": "12/18 (금)", "time": "오전 8시", "type": "dealer", "title": "렌트 얘기 꺼내면 손님이 하는 오해 3가지", "caption": "렌트 이야기 꺼냈다가 손님 반응이 시큰둥하면, 대부분 이 세 가지 중 하나 때문이에요.\n\n번호판, 마음대로 못 탄다는 생각, 중도 해지 걱정.\n좋은 점만 말하기보다 걱정되는 부분까지 먼저 짚어 주면 손님이 훨씬 편하게 들어요.\n\n📩 DM 또는 010-5693-9658\n\n#자동차딜러 #신차영업 #장기렌트 #영업노하우 #딜러협업 #카마스터", "files": ["d5_1.png", "d5_2.png", "d5_3.png", "d5_4.png", "d5_5.png"]}, {"id": "c5", "day": "12/18 (금)", "time": "저녁 8시", "type": "customer", "title": "렌트 견적 받기 전 이것만 정해 두세요", "caption": "견적 문의 주실 때 이것만 정해 오시면 상담이 훨씬 빨라져요.\n\n차종, 기간, 1년 주행거리, 처음 넣을 금액, 운전할 사람, 나중에 인수할지.\n딱 떨어지지 않아도 괜찮아요. 대충만 정해 오시면 나머지는 같이 맞춰 드립니다.\n\n📩 DM 또는 010-5693-9658\n\n#장기렌트 #렌트견적 #신차장기렌트 #장기렌트체크리스트 #자동차렌트", "files": ["c5_1.png", "c5_2.png", "c5_3.png", "c5_4.png", "c5_5.png"]}, {"id": "d6", "day": "12/19 (토)", "time": "오전 8시", "type": "dealer", "title": "놓친 손님, 다시 연락할 때 이렇게 말해 보세요", "caption": "계약 직전에 멈춘 손님한테 다시 연락하기 참 어렵죠.\n\"생각해 보셨어요?\"는 손님 입장에서 부담스러운 질문이에요.\n\n대신 새로운 방법을 들고 연락해 보세요. 그 방법이 렌트라면, 가능 여부는 저희가 미리 확인해 드립니다.\n\n📩 DM 또는 010-5693-9658\n\n#자동차딜러 #신차영업 #영업멘트 #장기렌트 #카마스터 #딜러협업", "files": ["d6_1.png", "d6_2.png", "d6_3.png", "d6_4.png"]}, {"id": "c6", "day": "12/19 (토)", "time": "저녁 8시", "type": "customer", "title": "첫 차, 장기렌트로 알아보는 이유", "caption": "첫 차 알아보시는 분들 상담해 보면 차값보다 보험료에서 많이 놀라세요.\n\n렌트는 보험이 포함돼 있고, 처음에 큰돈 없이 시작할 수 있어서 첫 차로 많이 알아보세요.\n다만 조건은 사람마다 다르니 내 상황으로 꼭 확인해 보시고요.\n\n📩 DM 또는 010-5693-9658\n\n#첫차 #사회초년생 #장기렌트 #신차장기렌트 #첫차추천 #자동차보험", "files": ["c6_1.png", "c6_2.png", "c6_3.png", "c6_4.png"]}, {"id": "d7", "day": "12/20 (일)", "time": "오전 8시", "type": "dealer", "title": "렌트 파트너, 이런 사람을 찾으세요", "caption": "렌트 쪽 파트너, 이미 아시는 분 있으실 거예요.\n그래도 한 번 비교해 보세요. 답이 빠른지, 손님을 존중하는지, 정산이 깔끔한지.\n\n저희는 이 세 가지를 지키며 일합니다.\n협업 문의 편하게 주세요.\n\n📩 DM 또는 010-5693-9658\n\n#자동차딜러 #딜러협업 #장기렌트 #신차영업 #렌트파트너 #카마스터", "files": ["d7_1.png", "d7_2.png", "d7_3.png", "d7_4.png", "d7_5.png"]}, {"id": "c7", "day": "12/20 (일)", "time": "저녁 8시", "type": "customer", "title": "개인사업자가 장기렌트를 알아보는 이유", "caption": "사업하시는 분들은 차를 '자산'보다 '쓰는 비용'으로 보시는 경우가 많아요.\n\n보험, 세금, 렌트료가 한 번에 정리되는 게 생각보다 편하거든요.\n비용 처리 부분은 업종마다 달라서 꼭 세무사님과 확인하시고, 차량 조건은 저희가 맞춰 드릴게요.\n\n📩 DM 또는 010-5693-9658\n\n#개인사업자 #사업자차량 #장기렌트 #법인렌트 #신차장기렌트 #사장님", "files": ["c7_1.png", "c7_2.png", "c7_3.png", "c7_4.png"]}];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const days=[...new Set(P.map(p=>p.day))];
+document.getElementById('list').innerHTML=days.map(d=>'<section class="day"><h2>'+esc(d)+'</h2>'+P.filter(p=>p.day===d).map(p=>
+'<article class="post '+p.type+'"><div><span class="tag">'+esc(p.time)+' · '+(p.type==='dealer'?'딜러용':'손님용')+'</span><h3>'+esc(p.title)+'</h3><div class="strip">'+
+p.files.map((f,i)=>'<img loading="lazy" src="img/'+f+'" alt="'+esc(p.title)+' '+(i+1)+'장">').join('')+
+'</div></div><div><pre id="c-'+p.id+'">'+esc(p.caption)+'</pre><button data-id="'+p.id+'">캡션 복사</button></div></article>').join('')+'</section>').join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;
+navigator.clipboard.writeText(document.getElementById('c-'+b.dataset.id).textContent).then(()=>{b.textContent='복사됨';setTimeout(()=>b.textContent='캡션 복사',1500)}).catch(()=>{b.textContent='길게 눌러 복사해 주세요'})});
+}
+</script></body></html>

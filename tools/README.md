@@ -1,0 +1,11 @@
+# 주간 카드뉴스 만드는 법 (Claude용 메모)
+
+- `content.py` : 한 주 원고(POSTS 14개, CTA). 매주 새로 작성. 형식은 첫 주 원고 그대로.
+- `build.py` : content.py → 1080x1350 PNG (강렬형 노랑·검정). Noto Sans CJK KR, Chrome(playwright) 필요.
+- 게시 순서: 날짜마다 오전 8시 딜러용(d*), 저녁 8시 손님용(c*). 이미지는 JPEG로 `posts/YYYY-MM-DD-am|pm/N.jpg`.
+- `queue.json` 에 slot/캡션/이미지 추가 (approved=false로 시작, 확인 후 true).
+- 자동 게시: Zapier 워크플로 "팀 세일즈파트너 인스타 자동 게시" (id 01a2658f-194b-7934-ab06-30eac148279b).
+  매일 08:00 서울 시작 → 오전 게시 → 12시간 대기 → 저녁 게시. 게시 목록은 워크플로 소스 `lib/queue.ts`
+  ([slot, 이미지 장수, 캡션]). 확인된 주차만 새 draft로 lib/queue.ts에 추가해 publish (기존 trigger·connection 유지).
+- 원칙: 가격·월 렌트료 숫자 금지, 마지막 장 연락처 "DM 또는 010-5693-9658", 쉬운 말, AI 티 안 나게,
+  남편분이 실제로 지켜야 하는 약속 문구는 검수 때 따로 표시.
