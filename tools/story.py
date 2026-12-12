@@ -9,7 +9,7 @@ B = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 R = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 im = Image.new("RGB", (W, H), "#111111")
 d = ImageDraw.Draw(im)
-label = "딜러님 필독" if kind == "dealer" else "새 카드뉴스"
+label = "새 게시물"
 f = ImageFont.truetype(R, 44)
 tw = d.textlength(label, font=f)
 d.rectangle([90, 250, 90 + tw + 48, 250 + 78], fill="#ffd400")
