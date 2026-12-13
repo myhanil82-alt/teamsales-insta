@@ -55,13 +55,13 @@ def overlay(scene, i):
     shadow_text(im, (x, 250), "팀 세일즈파트너", ImageFont.truetype(BLD, 36), COL["Y"])
     p = os.path.join(tmp, f"o{i}.png"); im.save(p); return p
 
-def end_card(dur):
+def end_card(dur, line="신차 장기렌트 상담 · 딜러 협업"):
     im = Image.new("RGB", (W, H), (17, 17, 17)); d = ImageDraw.Draw(im)
     f1 = ImageFont.truetype(BLK, 96); f2 = ImageFont.truetype(BLD, 52); f3 = ImageFont.truetype(BLK, 64)
     def c(t, f, y, col):
         d.text(((W - 230 - d.textlength(t, font=f)) / 2 + 115, y), t, font=f, fill=col)
     c("팀 세일즈파트너", f1, 700, COL["Y"])
-    c("신차 장기렌트 상담 · 딜러 협업", f2, 840, COL["W"])
+    c(line, f2, 840, COL["W"])
     d.rounded_rectangle([250, 960, 830, 1070], radius=55, fill=COL["Y"])
     c("010-5693-9658", f3, 970, (17, 17, 17))
     c("DM으로 편하게 물어보세요", f2, 1110, COL["G"])
@@ -80,7 +80,7 @@ for k, s in enumerate(scenes):
     fc.append(f"[{o}:v]format=rgba,fade=t=in:st=0.15:d=0.35:alpha=1[t{k}]")
     fc.append(f"[b{k}][t{k}]overlay=0:0:shortest=1,format=yuv420p[s{k}]")
 ei = 2 * len(scenes)
-args += ["-loop", "1", "-t", f"{end:.2f}", "-framerate", "30", "-i", end_card(end)]
+args += ["-loop", "1", "-t", f"{end:.2f}", "-framerate", "30", "-i", end_card(end, spec.get("end_line", "신차 장기렌트 상담 · 딜러 협업"))]
 fc.append(f"[{ei}:v]scale={W}:{H},setsar=1,format=yuv420p[s{len(scenes)}]")
 prev, off = "s0", 0.0
 for k in range(1, len(scenes) + 1):
