@@ -28,7 +28,7 @@ def overlay(scene, i):
     # 아래쪽 어둡게 (글자 가독성)
     g = Image.new("L", (1, H), 0)
     for y in range(H):
-        t = max(0.0, (y - 900) / 700)
+        t = max(0.0, (y - 900) / 700) if not scene.get("hook") else 0.55
         g.putpixel((0, y), int(min(1, t) * 200))
     im.alpha_composite(Image.merge("RGBA", (Image.new("L", (W, H), 0),) * 3 + (g.resize((W, H)),)))
     d = ImageDraw.Draw(im)
@@ -37,8 +37,12 @@ def overlay(scene, i):
     fs = ImageFont.truetype(BLD, 54)
     sub = scene.get("sub", [])
     heads = scene["head"]
+    if scene.get("hook"):
+        fh = ImageFont.truetype(BLK, scene.get("head_size", 124))
     hl = int(fh.size * 1.25)
     y = 1400 - len(sub) * 74 - 30 - len(heads) * hl
+    if scene.get("hook"):
+        y = 640
     for line in heads:
         cx = x
         for txt, c in line:
@@ -55,7 +59,7 @@ def overlay(scene, i):
     shadow_text(im, (x, 250), "팀 세일즈파트너", ImageFont.truetype(BLD, 36), COL["Y"])
     p = os.path.join(tmp, f"o{i}.png"); im.save(p); return p
 
-def end_card(dur, line="신차 장기렌트 상담 · 딜러 협업"):
+def end_card(dur, line="신차 장기렌트 상담 · 딜러 협업", cta="DM으로 편하게 물어보세요"):
     im = Image.new("RGB", (W, H), (17, 17, 17)); d = ImageDraw.Draw(im)
     f1 = ImageFont.truetype(BLK, 96); f2 = ImageFont.truetype(BLD, 52); f3 = ImageFont.truetype(BLK, 64)
     def c(t, f, y, col):
@@ -64,10 +68,10 @@ def end_card(dur, line="신차 장기렌트 상담 · 딜러 협업"):
     c(line, f2, 840, COL["W"])
     d.rounded_rectangle([250, 960, 830, 1070], radius=55, fill=COL["Y"])
     c("010-5693-9658", f3, 970, (17, 17, 17))
-    c("DM으로 편하게 물어보세요", f2, 1110, COL["G"])
+    c(cta, f2, 1110, COL["Y"])
     p = os.path.join(tmp, "end.png"); im.save(p); return p
 
-scenes = spec["scenes"]; end = spec.get("end", 2.4); fade = 0.3
+scenes = spec["scenes"]; end = spec.get("end", 2.4); fade = 0.2
 args = ["ffmpeg", "-y", "-v", "error"]
 fc = []; n = 0
 for i, s in enumerate(scenes):
@@ -77,10 +81,10 @@ for k, s in enumerate(scenes):
     v, o = 2 * k, 2 * k + 1
     fc.append(f"[{v}:v]scale={int(W*1.06)}:{int(H*1.06)}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,setsar=1,"
               f"eq=contrast=1.04:saturation=0.95,tpad=stop_mode=clone:stop_duration=2[b{k}]")
-    fc.append(f"[{o}:v]format=rgba,fade=t=in:st=0.15:d=0.35:alpha=1[t{k}]")
+    fc.append(f"[{o}:v]format=rgba[t{k}]" if s.get("hook") else f"[{o}:v]format=rgba,fade=t=in:st=0.05:d=0.15:alpha=1[t{k}]")
     fc.append(f"[b{k}][t{k}]overlay=0:0:shortest=1,format=yuv420p[s{k}]")
 ei = 2 * len(scenes)
-args += ["-loop", "1", "-t", f"{end:.2f}", "-framerate", "30", "-i", end_card(end, spec.get("end_line", "신차 장기렌트 상담 · 딜러 협업"))]
+args += ["-loop", "1", "-t", f"{end:.2f}", "-framerate", "30", "-i", end_card(end, spec.get("end_line", "신차 장기렌트 상담 · 딜러 협업"), spec.get("end_cta", "DM으로 편하게 물어보세요"))]
 fc.append(f"[{ei}:v]scale={W}:{H},setsar=1,format=yuv420p[s{len(scenes)}]")
 prev, off = "s0", 0.0
 for k in range(1, len(scenes) + 1):
