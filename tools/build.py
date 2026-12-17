@@ -3,7 +3,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from content import POSTS, CTA
 from playwright.sync_api import sync_playwright
 
-OUT = "/home/claude/week1/img"
+OUT = os.environ.get("OUT", "/home/claude/week1/img")
 os.makedirs(OUT, exist_ok=True)
 
 CSS = """
@@ -82,5 +82,5 @@ with sync_playwright() as pw:
         manifest.append(dict(id=p["id"], day=p["day"], time=p["time"], type=p["type"],
                              title=p["title"].replace("\n"," "), caption=p["caption"], files=files))
     br.close()
-json.dump(manifest, open("/home/claude/week1/manifest.json","w"), ensure_ascii=False, indent=1)
+json.dump(manifest, open(os.path.join(os.path.dirname(OUT), "manifest.json"),"w"), ensure_ascii=False, indent=1)
 print(sum(len(m["files"]) for m in manifest), "images")
