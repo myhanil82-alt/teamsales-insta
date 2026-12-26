@@ -93,7 +93,15 @@ for k in range(1, len(scenes) + 1):
 total = sum(s["dur"] for s in scenes) + end
 args += ["-ss", str(spec.get("music_start", 0)), "-i", spec["music"]]
 mi = ei + 1
-fc.append(f"[{mi}:a]atrim=0:{total:.2f},afade=t=out:st={total - 1.2:.2f}:d=1.2,loudnorm=I=-14:TP=-1.5[a]")
+if spec.get("voice"):
+    args += ["-i", spec["voice"]]
+    vi = mi + 1
+    vd = f"{spec.get('voice_delay', 0.3)*1000:.0f}"
+    fc.append(f"[{mi}:a]atrim=0:{total:.2f},volume=0.16,afade=t=out:st={total - 1.2:.2f}:d=1.2[m]")
+    fc.append(f"[{vi}:a]highpass=f=80,acompressor=threshold=0.1:ratio=3,adelay={vd}|{vd},apad[v]")
+    fc.append(f"[m][v]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5[a]")
+else:
+    fc.append(f"[{mi}:a]atrim=0:{total:.2f},afade=t=out:st={total - 1.2:.2f}:d=1.2,loudnorm=I=-14:TP=-1.5[a]")
 args += ["-filter_complex", ";".join(fc), "-map", f"[{prev}]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast",
          "-crf", "20", "-r", "30", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
          "-movflags", "+faststart", "-t", f"{total:.2f}", out]
